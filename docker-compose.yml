@@ -1,0 +1,32 @@
+services:
+  phpapache:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html:/var/www/html
+      - ./apache2/confs/apache2.conf:/etc/apache2/apache2.conf
+      - ./apache2/logs:/var/log/apache2
+      - ./php/8.3/apache2/php.ini:/etc/php/8.3/apache2/php.ini
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_NAME: "${DB_NAME}"
+      DB_USERNAME: "${DB_USERNAME}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+
+  mysql:
+    image: mysql:${MYSQL_VERSION:-latest}
+    restart: always
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "${DB_NAME}"
+      MYSQL_USER: "${DB_USERNAME}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
