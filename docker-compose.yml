@@ -12,7 +12,7 @@ services:
         npm install
         echo 'done' > /app/node_modules/done.txt
       "
-  main: 
+  nodejs: 
     image: node:22-alpine
     working_dir: /app
     volumes:
