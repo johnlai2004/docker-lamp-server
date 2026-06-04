@@ -12,3 +12,5 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 
 sudo apt install -y nodejs npm;
 npm install -g npx;
+
+sudo apt-get install -y certbot;
